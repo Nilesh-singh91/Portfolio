@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nilesh Kumar Singh | Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Lato:wght@400;500;700&display=swap');
+    
+    :root {
+      --primary: #d4af37;
+      --primary-light: #e8c547;
+      --dark-bg: #0d0d0d;
+      --dark-text: #1a1a1a;
+      --light-text: #e8e8e8;
+      --light-accent: #f0f0f0;
+      --border: #2a2a2a;
+      --hover: #1a1a1a;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: 'Merriweather', serif;
+      background: var(--dark-bg);
+      color: var(--light-text);
+      line-height: 1.8;
+    }
+    
+    header {
+      background: var(--dark-bg);
+      color: var(--light-text);
+      padding: 1.5rem 2rem;
+      position: sticky;
+      top: 0;
+      border-bottom: 2px solid var(--primary);
+      z-index: 100;
+    }
+    
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      max-width: 1200px;
+      margin: auto;
+    }
+    
+    nav > div:first-child strong {
+      font-size: 1.3rem;
+      font-family: 'Lato', sans-serif;
+      color: var(--primary);
+      letter-spacing: 1px;
+    }
+    
+    nav a {
+      color: var(--light-text);
+      margin: 0 1.2rem;
+      text-decoration: none;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+    
+    nav a:hover {
+      color: var(--primary);
+    }
+    
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+    
+    nav a:hover::after {
+      width: 100%;
+    }
+    
+    section {
+      padding: 4rem 2rem;
+      max-width: 900px;
+      margin: auto;
+    }
+    
+    h2 {
+      margin-bottom: 2rem;
+      margin-top: 1rem;
+      color: var(--primary);
+      font-size: 2rem;
+      font-weight: 700;
+      font-family: 'Lato', sans-serif;
+      letter-spacing: 2px;
+      position: relative;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    h3 {
+      color: var(--primary);
+      font-family: 'Lato', sans-serif;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+    }
+    
+    p {
+      margin-bottom: 1.2rem;
+      text-align: justify;
+    }
+    
+    .hero {
+      text-align: center;
+      padding: 5rem 2rem;
+      background: var(--dark-bg);
+      color: var(--light-text);
+      border-bottom: 2px solid var(--primary);
+    }
+    
+    .hero h1 {
+      font-size: 3rem;
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--light-text);
+      letter-spacing: 3px;
+    }
+    
+    .hero p {
+      max-width: 700px;
+      margin: 1.5rem auto;
+      font-size: 1.1rem;
+      color: var(--light-accent);
+      font-weight: 300;
+    }
+    
+    .hero img {
+      border: 3px solid var(--primary) !important;
+      transition: transform 0.3s ease;
+    }
+    
+    .hero img:hover {
+      transform: scale(1.05);
+    }
+    
+    .links {
+      margin-top: 2rem;
+    }
+    
+    .links a {
+      display: inline-block;
+      margin: 0.7rem;
+      padding: 0.8rem 1.8rem;
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      border-radius: 2px;
+      text-decoration: none;
+      font-weight: 600;
+      font-family: 'Lato', sans-serif;
+      transition: all 0.3s ease;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+    }
+    
+    .links a:hover {
+      background: var(--primary);
+      color: var(--dark-bg);
+      transform: translateY(-2px);
+    }
+    
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    
+    .card {
+      background: var(--hover);
+      padding: 2rem;
+      border-radius: 2px;
+      border-left: 4px solid var(--primary);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.1);
+    }
+    
+    .card:hover {
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.15);
+      transform: translateY(-3px);
+      border-left: 4px solid var(--primary-light);
+    }
+    
+    .card h3 {
+      margin-bottom: 1rem;
+      font-size: 1.25rem;
+    }
+    
+    .card strong {
+      color: var(--primary);
+      font-family: 'Lato', sans-serif;
+    }
+    
+    .card a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color 0.3s ease;
+      font-family: 'Lato', sans-serif;
+      font-weight: 500;
+      margin-right: 1rem;
+    }
+    
+    .card a:hover {
+      color: var(--primary-light);
+      text-decoration: underline;
+    }
+    
+    #about p {
+      font-size: 1.05rem;
+      max-width: 800px;
+    }
+    
+    #skills .card {
+      min-height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2.5rem;
+    }
+    
+    #skills .card strong {
+      display: block;
+      margin-bottom: 0.8rem;
+      font-size: 1.1rem;
+    }
+    
+    #projects .card {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    #projects .card p {
+      flex-grow: 1;
+      margin-bottom: 1.5rem;
+    }
+    
+    #education .card {
+      border-left: 4px solid var(--primary);
+    }
+    
+    #education .card p {
+      margin-bottom: 1.5rem;
+    }
+    
+    #education strong {
+      color: var(--primary);
+      font-family: 'Lato', sans-serif;
+    }
+    
+    #contact a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    
+    #contact a:hover {
+      text-decoration: underline;
+    }
+    
+    footer {
+      background: var(--dark-text);
+      color: var(--light-text);
+      text-align: center;
+      padding: 2rem;
+      border-top: 2px solid var(--primary);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+    }
+    
+    @media (max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      
+      nav > div:last-child {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+      }
+      
+      nav a {
+        margin: 0 0.5rem;
+      }
+      
+      .hero h1 {
+        font-size: 2rem;
+      }
+      
+      h2 {
+        font-size: 1.5rem;
+      }
+      
+      section {
+        padding: 2.5rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div><strong>Nilesh Singh</strong></div>
+    <div>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <img src="my photo.jpeg" alt="Nilesh Kumar Singh" style="width:160px;height:160px;border-radius:50%;border:4px solid white;margin-bottom:1rem;object-fit:cover;" />
+  <h1>Nilesh Kumar Singh</h1>
+  <p>Computer Science Engineering Student | Full Stack Developer | AI & Cloud Enthusiast</p>
+  <div class="links">
+    <a href="https://github.com/Nilesh-singh91" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/nilesh-kumar-singh-475868335/" target="_blank">LinkedIn</a>
+    <a href="mailto:nileshkumarsinghbtech23-27@liet.in">Email</a>
+  </div>
+</section>
+
+<section id="about">
+  <h2>About Me</h2>
+  <p>
+    I am a goal-driven B.Tech Computer Science student (2023–2027) with strong knowledge of full-stack development,
+    cloud computing, and applied AI. I enjoy building scalable, real-time, and AI-powered applications and continuously
+    improving my problem-solving skills.
+  </p>
+</section>
+
+<section id="skills">
+  <h2>Technical Skills</h2>
+  <div class="grid">
+    <div class="card"><strong>Languages:</strong><br/>C, C++, Python, JavaScript, TypeScript</div>
+    <div class="card"><strong>Frontend:</strong><br/>React, Next.js, HTML, CSS, Tailwind</div>
+    <div class="card"><strong>Backend:</strong><br/>Node.js, Express, REST APIs, WebSockets</div>
+    <div class="card"><strong>Database:</strong><br/>PostgreSQL, MongoDB, Redis</div>
+    <div class="card"><strong>Cloud & DevOps:</strong><br/>AWS, Azure, Docker, CI/CD</div>
+    <div class="card"><strong>AI/ML:</strong><br/>LangChain, Gemini API, LLM Integration</div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>SyncPad – Real-Time Code Editor</h3>
+      <p>
+        A collaborative online code editor supporting 50+ users with real-time synchronization using WebSockets.
+        Integrated Judge0 API for multi-language code execution and deployed with CI/CD on Vercel & Render.
+      </p>
+      <a href="https://syncpad-nine.vercel.app/" target="_blank">Live Demo</a> |
+      <a href="https://github.com/akarsh286/Syncpad" target="_blank">Source Code</a>
+    </div>
+    <div class="card">
+      <h3>AI Website Builder</h3>
+      <p>
+        A no-code AI platform that generates responsive websites from natural language prompts using Gemini API.
+        Includes a live WYSIWYG editor and scalable backend for concurrent users.
+      </p>
+      <a href="https://github.com/akarsh286/AI-BUILDER" target="_blank">Source Code</a>
+    </div>
+    <div class="card">
+      <h3>SmartSQL</h3>
+      <p>
+        An AI-powered tool that converts natural language queries into SQL using LangChain and LLMs.
+        Improved performance with query caching and PostgreSQL indexing.
+      </p>
+      <a href="https://github.com/akarsh286/SmartSQL" target="_blank">Source Code</a>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <div class="card">
+    <p><strong>B.Tech – Computer Science & Engineering</strong><br/>
+      Lloyd Institute of Engineering and Technology, Greater Noida (2023–2027)<br/>
+      CGPA: 7.12 / 10
+    </p>
+    <p><strong>12th Grade</strong><br/>
+      JPKI College of Competence, Jharkhand Academic Council (2022)<br/>
+      CGPA: 8.40 / 10
+    </p>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Email: <a href="mailto:nileshkumarsinghbtech23-27@liet.in">nileshkumarsinghbtech23-27@liet.in</a></p>
+  <p>Phone: +91 9142499538</p>
+</section>
+
+<footer>
+  <p>© 2026 Nilesh Kumar Singh | Portfolio Website</p>
+</footer>
+
+</body>
+</html>

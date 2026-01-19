@@ -3,7 +3,7 @@
 A **responsive and professional personal portfolio website** showcasing my skills, projects, and achievements as a **Computer Science Engineering student** and **Full Stack Developer**.  
 Designed to be clean, user-friendly, and recruiter-focused.
 
-🔗 **Live Portfolio:** *(Add your deployed link here)*  
+🔗 **Live Portfolio:** *(https://nilesh-singh91.github.io/Portfolio/)*  
 📧 **Email:** nileshkumarsinghbtech23-27@liet.in  
 💼 **LinkedIn:** https://www.linkedin.com/in/nilesh-kumar-singh-475868335/  
 💻 **GitHub:** https://github.com/Nilesh-singh91  
